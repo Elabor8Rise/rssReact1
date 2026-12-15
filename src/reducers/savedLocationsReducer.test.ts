@@ -12,7 +12,7 @@ const sampleLocation: SavedLocation = {
   status: 'success',
 };
 
-describe('savedLocationsReducer', () => {
+describe('savedLocationsReducer — collection operations', () => {
   it('adds a new location to the top of the list', () => {
     const result = savedLocationsReducer([], {
       type: 'ADD_LOCATION',
@@ -38,8 +38,10 @@ describe('savedLocationsReducer', () => {
     });
     expect(result).toEqual([]);
   });
+});
 
-  it('handles loading -> success and error transitions', () => {
+describe('savedLocationsReducer — refetch lifecycle and init', () => {
+  it('handles loading -> error -> success transitions', () => {
     const loadingState = savedLocationsReducer([sampleLocation], {
       type: 'REFETCH_START',
       payload: { id: sampleLocation.id },

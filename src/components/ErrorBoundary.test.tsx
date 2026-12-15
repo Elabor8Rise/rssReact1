@@ -19,13 +19,13 @@ describe('ErrorBoundary', () => {
       </ErrorBoundary>,
     );
 
-    await user.click(screen.getByRole('button', { name: /trigger error boundary/i }));
+    await user.click(screen.getByRole('button', { name: /trigger error boundary/iu }));
 
-    expect(screen.getByRole('alert')).toHaveTextContent(/something went wrong/i);
-    expect(screen.getByText(/simulated render crash/i)).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent(/something went wrong/iu);
+    expect(screen.getByText(/simulated render crash/iu)).toBeInTheDocument();
     expect(consoleSpy).toHaveBeenCalled();
 
-    await user.click(screen.getByRole('button', { name: /reload dashboard/i }));
-    expect(screen.getByRole('button', { name: /trigger error boundary/i })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /reload dashboard/iu }));
+    expect(screen.getByRole('button', { name: /trigger error boundary/iu })).toBeInTheDocument();
   });
 });
